@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "shape_each_generated_action": true,
+    "first_eos_included_later_pad_excluded": true,
+    "left_padding_position_ids_match_generation": true,
+    "positive_return_reinforces_first_action": true,
+    "positive_return_reinforces_eos_action": true,
+    "negative_return_penalizes_each_action": true,
+    "after_eos_padding_gradient_zero": true,
+    "prompt_token_gradients_zero": true,
+    "not_last_scalar_broadcast": true,
+    "enumerated_reinforce_equals_exact_expected_reward_gradient": true
+  },
+  "passed": true,
+  "count": 10,
+  "exact_gradient": [
+    0.7333748936653137,
+    -0.7333749532699585
+  ],
+  "enumerated_policy_gradient": [
+    0.7333748936653137,
+    -0.7333748936653137
+  ]
+}

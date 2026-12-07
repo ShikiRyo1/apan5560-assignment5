@@ -1,0 +1,38 @@
+{
+  "seed": 20261202,
+  "base_model": "openai-community/gpt2",
+  "base_model_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+  "dataset_manifest_sha256": "6abf5bb65b957eb3be55adb44dec6d7bff2b1bb017fc21840c3c48b56ab908fa",
+  "script_sha256": "27c231c99096e365b71c51e28b2cefded4806d5cfc9908d9cc83046c071cf891",
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.22.0",
+    "tokenizers": "0.23.2",
+    "safetensors": "0.8.0"
+  },
+  "device": "NVIDIA GeForce RTX 3070",
+  "started_utc": "2026-12-02T23:37:59Z",
+  "stage": "Module9 QA SFT reconstruction",
+  "reason": "No prior Module9 activity checkpoint was found locally.",
+  "train_examples": 105,
+  "validation_examples": 32,
+  "epochs_requested": 6,
+  "batch_size": 4,
+  "gradient_accumulation": 4,
+  "max_sequence_length": 256,
+  "learning_rate": 0.0002,
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "c_attn",
+      "c_proj",
+      "c_fc"
+    ]
+  },
+  "trainable_parameters": 2359296,
+  "loss": "next-token cross entropy on answer tokens plus EOS only; prompt/pad labels=-100",
+  "best_checkpoint_rule": "lowest validation answer token NLL"
+}

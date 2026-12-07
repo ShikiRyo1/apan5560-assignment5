@@ -1,0 +1,39 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2319.94it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2024.39it/s]
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59028 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39258 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39266 - "GET /models HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39268 - "POST /generate_with_llm HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39280 - "POST /generate_with_llm HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39282 - "POST /generate_with_llm HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39294 - "POST /generate_with_llm HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39300 - "POST /generate_with_rl HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39306 - "POST /generate_with_rl HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39316 - "POST /generate_with_rl HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39328 - "POST /generate_with_rl HTTP/1.1" 200 OK
+INFO:     172.26.0.1:39332 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39342 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39344 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39356 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39366 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39372 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39388 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39400 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39416 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39422 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39430 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39438 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39450 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39458 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39472 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (1069 > 1024). Running this sequence through the model will result in indexing errors
+INFO:     172.26.0.1:39476 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39478 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39490 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.26.0.1:39494 - "POST /generate_with_rl HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:41908 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45480 - "GET /health HTTP/1.1" 200 OK

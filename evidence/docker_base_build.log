@@ -1,0 +1,187 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.53kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.19
+#2 DONE 0.6s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 1.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 112B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#6 resolve ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#6 ...
+
+#7 [dependencies 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.3s done
+#7 DONE 0.4s
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#6 resolve ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424 0.3s done
+#6 DONE 0.4s
+
+#7 [dependencies 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 ...
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#6 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 47.60kB 0.0s done
+#5 DONE 0.6s
+
+#7 [dependencies 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0B / 3.34MB 0.2s
+#7 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.15MB / 3.34MB 0.3s
+#7 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 248B / 248B 0.2s
+#7 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.34MB / 3.34MB 0.5s
+#7 sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 248B / 248B 0.2s done
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0B / 13.68MB 0.2s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 2.10MB / 28.25MB 0.2s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 7.34MB / 28.25MB 0.3s
+#7 sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 3.34MB / 3.34MB 0.5s done
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 1.05MB / 13.68MB 0.5s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 13.63MB / 28.25MB 0.5s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 2.10MB / 13.68MB 0.6s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 20.97MB / 28.25MB 0.6s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 3.15MB / 13.68MB 0.8s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 27.26MB / 28.25MB 0.8s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 5.24MB / 13.68MB 0.9s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 7.34MB / 13.68MB 1.1s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 10.49MB / 13.68MB 1.2s
+#7 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 1.1s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 13.68MB / 13.68MB 1.5s
+#7 sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 13.68MB / 13.68MB 1.6s done
+#7 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 1.6s done
+#7 extracting sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21
+#7 extracting sha256:38f2d47d8c02a8b2c0f46dc00c861a3b89c027ec20b2e590d3450602712e0c21 0.3s done
+#7 DONE 4.8s
+
+#7 [dependencies 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f
+#7 extracting sha256:35c1cb66845b3aef2b1ae2be2e19f9dac3d5f1e270939a83ced7cb1824b99e8f 0.7s done
+#7 extracting sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf
+#7 extracting sha256:700042941e8d4889ec9caa986c482ca1b8a4f738fba14472a8af8f7f178ea8cf 0.2s done
+#7 DONE 5.8s
+
+#8 [dependencies 2/5] COPY --from=uv /uv /uvx /bin/
+#8 DONE 7.9s
+
+#9 [dependencies 3/5] WORKDIR /app
+#9 DONE 0.4s
+
+#10 [dependencies 4/5] COPY pyproject.toml uv.lock ./
+#10 DONE 0.5s
+
+#11 [dependencies 5/5] RUN uv sync --frozen --no-dev --no-cache
+#11 1.164 Using CPython 3.12.16 interpreter at: /usr/local/bin/python3
+#11 1.164 Creating virtual environment at: .venv
+#11 1.410 Downloading torch (181.5MiB)
+#11 1.436 Downloading pygments (1.2MiB)
+#11 1.445 Downloading hf-xet (4.1MiB)
+#11 1.450 Downloading transformers (11.7MiB)
+#11 1.450 Downloading setuptools (1.0MiB)
+#11 1.452 Downloading sympy (6.0MiB)
+#11 1.452 Downloading networkx (2.0MiB)
+#11 1.453 Downloading numpy (15.0MiB)
+#11 1.454 Downloading tokenizers (3.2MiB)
+#11 1.455 Downloading pydantic-core (2.1MiB)
+#11 3.206  Downloaded setuptools
+#11 3.265  Downloaded pygments
+#11 3.622  Downloaded networkx
+#11 3.650  Downloaded pydantic-core
+#11 3.866  Downloaded tokenizers
+#11 3.984  Downloaded hf-xet
+#11 4.283  Downloaded sympy
+#11 4.711  Downloaded transformers
+#11 4.875  Downloaded numpy
+#11 16.73  Downloaded torch
+#11 16.73 Prepared 44 packages in 15.56s
+#11 49.19 Installed 44 packages in 32.45s
+#11 49.19  + accelerate==1.16.0
+#11 49.19  + annotated-doc==0.0.7
+#11 49.19  + annotated-types==0.8.0
+#11 49.19  + anyio==4.16.0
+#11 49.19  + certifi==2026.11.20
+#11 49.19  + click==8.5.1
+#11 49.19  + fastapi==0.141.1
+#11 49.19  + filelock==4.3.2
+#11 49.19  + fsspec==2026.9.0
+#11 49.19  + h11==0.16.0
+#11 49.19  + hf-xet==1.8.0
+#11 49.19  + httpcore==1.0.9
+#11 49.19  + httpx==0.29.0
+#11 49.19  + huggingface-hub==1.33.0
+#11 49.19  + idna==3.20
+#11 49.19  + jinja2==3.1.6
+#11 49.19  + markdown-it-py==4.3.0
+#11 49.19  + markupsafe==3.0.4
+#11 49.19  + mdurl==0.1.2
+#11 49.19  + mpmath==1.3.0
+#11 49.19  + networkx==3.7
+#11 49.19  + numpy==2.5.5
+#11 49.19  + packaging==26.4
+#11 49.19  + peft==0.22.0
+#11 49.19  + psutil==7.2.2
+#11 49.19  + pydantic==2.14.0
+#11 49.19  + pydantic-core==2.50.0
+#11 49.19  + pygments==2.21.0
+#11 49.19  + pyyaml==6.0.4
+#11 49.19  + regex==2026.12.2
+#11 49.19  + rich==15.0.0
+#11 49.19  + safetensors==0.8.0
+#11 49.19  + setuptools==81.0.0
+#11 49.19  + shellingham==1.5.4
+#11 49.19  + starlette==1.10.0
+#11 49.19  + sympy==1.14.0
+#11 49.19  + tokenizers==0.23.2
+#11 49.19  + torch==2.11.0+cpu
+#11 49.19  + tqdm==4.70.1
+#11 49.19  + transformers==5.17.0
+#11 49.19  + typer==0.29.3
+#11 49.19  + typing-extensions==4.16.0
+#11 49.19  + typing-inspection==0.4.5
+#11 49.19  + uvicorn==0.54.0
+#11 DONE 50.7s
+
+#12 [base_model 1/3] COPY base_model_manifest.json ./
+#12 DONE 0.7s
+
+#13 [base_model 2/3] COPY scripts/fetch_base_model.py ./scripts/fetch_base_model.py
+#13 DONE 0.6s
+
+#14 [base_model 3/3] RUN python scripts/fetch_base_model.py --output /opt/models/gpt2
+#14 1.220 VERIFIED downloaded config.json: 0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4
+#14 1.421 VERIFIED downloaded generation_config.json: ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b
+#14 1.727 VERIFIED downloaded merges.txt: 1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5
+#14 1.965 VERIFIED downloaded tokenizer_config.json: 5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f
+#14 2.354 VERIFIED downloaded tokenizer.json: 8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6
+#14 2.725 VERIFIED downloaded vocab.json: 196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783
+#14 417.2 VERIFIED downloaded model.safetensors: 248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707
+#14 DONE 417.7s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 29.8s done
+#15 exporting manifest sha256:bcdbb5f6f5e8afad96321d78926632b53c6227afc0f706fcf6de68c470c416d3 0.1s done
+#15 exporting config sha256:c0d915c8b8c8f0d8d3a22ad2e5c87c7f3c7aaf8aaadb2c7d0e3a2602a45304ad
+#15 exporting config sha256:c0d915c8b8c8f0d8d3a22ad2e5c87c7f3c7aaf8aaadb2c7d0e3a2602a45304ad 0.1s done
+#15 exporting attestation manifest sha256:4bde3e0e18fbbcec6ded8ff1eaf709dc65f586f46bb35223efbaefeb9df22d46
+#15 exporting attestation manifest sha256:4bde3e0e18fbbcec6ded8ff1eaf709dc65f586f46bb35223efbaefeb9df22d46 0.3s done
+#15 exporting manifest list sha256:9941e04cdfdd0e97107c9d5afdc53fefea5f7427ded646e0591aeaba3ba99cb2
+#15 exporting manifest list sha256:9941e04cdfdd0e97107c9d5afdc53fefea5f7427ded646e0591aeaba3ba99cb2 0.2s done
+#15 naming to docker.io/library/apan5560-assignment5:base
+#15 naming to docker.io/library/apan5560-assignment5:base 0.0s done
+#15 unpacking to docker.io/library/apan5560-assignment5:base
+#15 unpacking to docker.io/library/apan5560-assignment5:base 24.6s done
+#15 DONE 55.5s

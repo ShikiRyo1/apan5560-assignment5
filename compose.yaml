@@ -1,0 +1,11 @@
+name: apan5560-assignment5
+services:
+  api:
+    image: apan5560-assignment5:local
+    platform: linux/amd64
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:8013:8000"
+    restart: unless-stopped

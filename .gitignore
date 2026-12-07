@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+models/gpt2/
+data/cache/
+*.part
+*.download

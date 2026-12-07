@@ -1,0 +1,9 @@
+{
+  "initial_validation_nll": 2.4024743345742863,
+  "best_validation_nll": 2.2062324835541567,
+  "epochs_completed": 6,
+  "optimizer_steps": 42,
+  "elapsed_seconds": 17.780219078063965,
+  "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+  "history_sha256": "ed1402ffd30809c9705e5ffda8570a116f7ebb609a4eb5904ef45fbd7327c785"
+}

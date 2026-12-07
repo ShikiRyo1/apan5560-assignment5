@@ -1,0 +1,256 @@
+{
+  "created_utc": "2026-12-03T00:07:59Z",
+  "course_lineage": "Module9 original GPT-2 + real Nectar QA LoRA reconstruction -> on-policy REINFORCE format post-training",
+  "base": {
+    "repository": "openai-community/gpt2",
+    "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+    "license": "MIT",
+    "files": {
+      "config.json": {
+        "bytes": 665,
+        "sha256": "0daed7749b4f02b8f76240d5444551d7b08712dab4d0adb8239c56ba823bb7b4"
+      },
+      "generation_config.json": {
+        "bytes": 124,
+        "sha256": "ed0b32ac72c0f5f44a719abb2d7786ea5146c871f83717b7f2018065954de02b"
+      },
+      "merges.txt": {
+        "bytes": 456318,
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "tokenizer_config.json": {
+        "bytes": 26,
+        "sha256": "5e04eb606e3a1583530a42e36c2a6b6615c86f34fe77e44d9ddeb43ff940931f"
+      },
+      "tokenizer.json": {
+        "bytes": 1355256,
+        "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"
+      },
+      "vocab.json": {
+        "bytes": 1042301,
+        "sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783"
+      },
+      "model.safetensors": {
+        "bytes": 548105171,
+        "sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707"
+      }
+    }
+  },
+  "data_split_counts": {
+    "test": 32,
+    "validation": 32,
+    "train": 105
+  },
+  "sft": {
+    "initial_validation_nll": 2.4024743345742863,
+    "best_validation_nll": 2.2062324835541567,
+    "epochs_completed": 6,
+    "optimizer_steps": 42,
+    "elapsed_seconds": 17.780219078063965,
+    "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+    "history_sha256": "ed1402ffd30809c9705e5ffda8570a116f7ebb609a4eb5904ef45fbd7327c785"
+  },
+  "rl": {
+    "steps_completed": 160,
+    "rollouts": 1280,
+    "elapsed_seconds": 375.8803172111511,
+    "best_validation_format_rate": 0.9375,
+    "selected_validation_lexical_f1": 0.1555070603630548,
+    "adapter_sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6",
+    "history_sha256": "9e642f09b54220d6566d46a012ab185f1136f33ee49d8b9ac6f334b209085bf5",
+    "rollouts_sha256": "353d9737c616d16c9df8db9271b65e1611a93b05b3c7487aed1622428829106d"
+  },
+  "selected_rl_step": 160,
+  "heldout_greedy_format_rates": {
+    "sft": 0.0,
+    "rl": 1.0
+  },
+  "heldout_sampled_format_rates": {
+    "sft": 0.0,
+    "rl": 0.9375
+  },
+  "limitations": "Small GPT-2 QA subset; format scores and word overlap do not establish factual accuracy. Read full raw outputs and content review.",
+  "immutable_artifact_files": {
+    "base_model_manifest.json": {
+      "bytes": 974,
+      "sha256": "56b85f7dd26d7a57125301bc22bc5c372634114db15521994087873ad0b46176"
+    },
+    "data/dataset_manifest.json": {
+      "bytes": 3465,
+      "sha256": "6abf5bb65b957eb3be55adb44dec6d7bff2b1bb017fc21840c3c48b56ab908fa"
+    },
+    "data/nectar_test.jsonl": {
+      "bytes": 22620,
+      "sha256": "81679aa3c1be0443786ab314fff558f4df82bb15966b8714ea45e235cd025192"
+    },
+    "data/nectar_train.jsonl": {
+      "bytes": 70841,
+      "sha256": "db07d922634ae2606b65ab5bd9ae3aff72711faf32da579766d8bec3a8cc4b4d"
+    },
+    "data/nectar_validation.jsonl": {
+      "bytes": 21708,
+      "sha256": "2d01d6ac8a44dfe9cd1a193aeaadbc558071a588635e9460e449396ad43909de"
+    },
+    "evidence/evaluation/content_review.md": {
+      "bytes": 6124,
+      "sha256": "94e1f0862428846e149c1c45413b228bc4d462e0f7a57546c259e23f37d59720"
+    },
+    "evidence/evaluation/heldout_comparison.json": {
+      "bytes": 198086,
+      "sha256": "641d64a749bbb5242d7164d3ad184169e5c45011167ebef030b8dd91f85753f4"
+    },
+    "evidence/LINEAGE.md": {
+      "bytes": 4760,
+      "sha256": "d679d7e4e1004344e211a0999e3554856cbdab56ba2fbb13aceb20cd283ed77f"
+    },
+    "evidence/rl/config.json": {
+      "bytes": 1509,
+      "sha256": "708389958b3d81ba44f902e19a7ff270878aa3583cb5dbfd56bec5c93fb30fa1"
+    },
+    "evidence/rl/history.json": {
+      "bytes": 57192,
+      "sha256": "9e642f09b54220d6566d46a012ab185f1136f33ee49d8b9ac6f334b209085bf5"
+    },
+    "evidence/rl/rollouts.jsonl": {
+      "bytes": 651418,
+      "sha256": "353d9737c616d16c9df8db9271b65e1611a93b05b3c7487aed1622428829106d"
+    },
+    "evidence/rl/summary.json": {
+      "bytes": 450,
+      "sha256": "932c47cd5c745102ab6c8aaf7b6d5cda07f483bc2f9e2c45e413c0349408830b"
+    },
+    "evidence/rl/training.log": {
+      "bytes": 7280,
+      "sha256": "bcedcd98b7937a2cb2516cb8cc10e97abca7176abae0dfae8b1c8bb06202134e"
+    },
+    "evidence/rl/validation_before.json": {
+      "bytes": 56360,
+      "sha256": "6380fdc96034db5cefdcdd4daedcb340a9b7d8f4bfe7e63c22ca784316c8ffd5"
+    },
+    "evidence/rl/validation_step_0020.json": {
+      "bytes": 39479,
+      "sha256": "7e6b82c78177dd9df89bd71433a3690681d26abddc113c5842bf57ba924247ba"
+    },
+    "evidence/rl/validation_step_0040.json": {
+      "bytes": 38769,
+      "sha256": "cbacd221e68ed901fd28f153c5e1281cb89b1094ae863f85b9618078ce82c360"
+    },
+    "evidence/rl/validation_step_0060.json": {
+      "bytes": 38467,
+      "sha256": "992b8cae4f6af959741fcfdb6bfdf79caab271c8d2699f87f7a6807fe7341cd2"
+    },
+    "evidence/rl/validation_step_0080.json": {
+      "bytes": 38532,
+      "sha256": "14cf38397bddb930ffddd2ec69b442afd5f7f85204f16473bb6d415c16023380"
+    },
+    "evidence/rl/validation_step_0100.json": {
+      "bytes": 38547,
+      "sha256": "893a1a2b6627465b69753659e28c7dd9e432dc0cf6de5f8a5dac67f0eeb9e63d"
+    },
+    "evidence/rl/validation_step_0120.json": {
+      "bytes": 38415,
+      "sha256": "d18770ccfaf4440729c80f0686d2591bc353064e77f0ba07bb52607dcb8b967c"
+    },
+    "evidence/rl/validation_step_0140.json": {
+      "bytes": 38330,
+      "sha256": "b24fcfedb84bc53292a4ff051c7b98a628f7d30df87e27a4213f25478aba2ff0"
+    },
+    "evidence/rl/validation_step_0160.json": {
+      "bytes": 38303,
+      "sha256": "96570c17babbf4ed678d2a2bf45718e72f10c76a516b519ced76eabc5790568d"
+    },
+    "evidence/sft/config.json": {
+      "bytes": 1209,
+      "sha256": "73b0051a55b03f41ac6003658fc94a2a146e97d5b6ef2d0faa254f5fd6356474"
+    },
+    "evidence/sft/history.json": {
+      "bytes": 1159,
+      "sha256": "ed1402ffd30809c9705e5ffda8570a116f7ebb609a4eb5904ef45fbd7327c785"
+    },
+    "evidence/sft/summary.json": {
+      "bytes": 362,
+      "sha256": "f39f7511c2b84df167440c5bdb3c99f866acd73a5bb9598d04c56bd8904b5fef"
+    },
+    "evidence/sft/train_policy_executed.py": {
+      "bytes": 16854,
+      "sha256": "27c231c99096e365b71c51e28b2cefded4806d5cfc9908d9cc83046c071cf891"
+    },
+    "evidence/sft/training.log": {
+      "bytes": 2599,
+      "sha256": "9acf103845736260596c72458eb7e22c5dc6875e01497804e4c7e1f6f96b1273"
+    },
+    "helper_lib/__init__.py": {
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    "helper_lib/policy_gradient.py": {
+      "bytes": 685,
+      "sha256": "660dbce7eab8c00ae7788def5e235c8e3a0f5b6ac39d06f54defb99e4aea7cfe"
+    },
+    "helper_lib/rl_model.py": {
+      "bytes": 3232,
+      "sha256": "0b98ebdb8b98da22cdab5ffc5b0425e8eab8320baeb22422d7618e6dfd9eeff7"
+    },
+    "models/qa_base/adapter_config.json": {
+      "bytes": 1174,
+      "sha256": "6e06198870ba5474f460b873035ea255a8210069f8d77d55afb53826dc7e94af"
+    },
+    "models/qa_base/adapter_model.safetensors": {
+      "bytes": 9449344,
+      "sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7"
+    },
+    "models/qa_base/README.md": {
+      "bytes": 661,
+      "sha256": "88f5815860030d8ec452fba2167a391442644c6192bcd1848fca83e7bdbe4fc5"
+    },
+    "models/qa_base/training_metadata.json": {
+      "bytes": 1304,
+      "sha256": "5ab33bc48561093069a56df32965ad8c754264dbbd2ac5ef3a71bd7b47312e9f"
+    },
+    "models/rl_format/adapter_config.json": {
+      "bytes": 1174,
+      "sha256": "4825431b7f5f292af7b714311e7ebc92ef9e58cdd371cb433b1a051b9cfc18d1"
+    },
+    "models/rl_format/adapter_model.safetensors": {
+      "bytes": 9449344,
+      "sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6"
+    },
+    "models/rl_format/README.md": {
+      "bytes": 651,
+      "sha256": "32d1fb651bbf0aeb17e8e83abeb8232c6cefcf4862bc91614737651c8c99af2f"
+    },
+    "models/rl_format/training_metadata.json": {
+      "bytes": 1616,
+      "sha256": "7350e4af724ac023da72b45eeab4366a265f144e06e6f876bf817cc003570e35"
+    },
+    "scripts/build_training_manifest.py": {
+      "bytes": 2462,
+      "sha256": "877e5e4c2edec651d3b1b864a0cf5d4137757fdf6fae6697bfc19ee376a951b1"
+    },
+    "scripts/evaluate_policy.py": {
+      "bytes": 4662,
+      "sha256": "ca07e0f70406b66e991f72e497353c6f9a2af522c915f1ea5072e06efc2ef2c3"
+    },
+    "scripts/prepare_nectar.py": {
+      "bytes": 5409,
+      "sha256": "28137777a80b3f9578a8bbe5ed415efeae21247a6eaa8990fd93a2f748e9c7f4"
+    },
+    "scripts/train_policy.py": {
+      "bytes": 16034,
+      "sha256": "4f72293a2f0b07ef027665bebc265b5ac246de52e1508da097e28ab9ac751dc2"
+    },
+    "scripts/verify_policy_gradient.py": {
+      "bytes": 2804,
+      "sha256": "c2d16049b143a6c238b70786969b2ba561c4a035a3e873882a4316079aee8782"
+    },
+    "scripts/verify_training_evidence.py": {
+      "bytes": 6782,
+      "sha256": "2bfbf3b9941774f36f057744a77648a233f324107b2eab76039e80aca16cb4f8"
+    },
+    "TRAINING_REPORT.md": {
+      "bytes": 5384,
+      "sha256": "9cab37c8fa03499aa4d9c4834050ff088d4d57ecc0907c8d9642fc2dbe95b704"
+    }
+  },
+  "replay_outputs": "Verification reports and later CPU/HTTP replays are excluded from immutable hashes so rerunning checks does not invalidate the training record."
+}

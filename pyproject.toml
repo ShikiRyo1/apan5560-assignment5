@@ -1,0 +1,27 @@
+[project]
+name = "apan5560-assignment5"
+version = "5.0.0"
+description = "GPT-2 QA and reinforcement-learning format post-training API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.141.1",
+  "uvicorn==0.54.0",
+  "pydantic==2.14.0",
+  "torch==2.11.0+cpu",
+  "transformers==5.17.0",
+  "tokenizers==0.23.2",
+  "safetensors==0.8.0",
+  "peft==0.22.0",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

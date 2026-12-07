@@ -1,0 +1,86 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.67kB 0.0s done
+#1 DONE 0.2s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#2 DONE 1.2s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 1.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 112B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [uv 1/1] FROM ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#6 resolve ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424
+#6 resolve ghcr.io/astral-sh/uv:0.12.19@sha256:04d046b13e60d6bcec73cbc5e1cad25d680dea90c8573340950a0ac2d1aef424 0.5s done
+#6 DONE 0.6s
+
+#7 [dependencies 1/5] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.5s done
+#7 DONE 0.5s
+
+#5 [internal] load build context
+#5 transferring context: 9.47MB 0.2s done
+#5 DONE 0.3s
+
+#8 [dependencies 2/5] COPY --from=uv /uv /uvx /bin/
+#8 CACHED
+
+#9 [dependencies 3/5] WORKDIR /app
+#9 CACHED
+
+#10 [dependencies 4/5] COPY pyproject.toml uv.lock ./
+#10 CACHED
+
+#11 [dependencies 5/5] RUN uv sync --frozen --no-dev --no-cache
+#11 CACHED
+
+#12 [base_model 1/3] COPY base_model_manifest.json ./
+#12 CACHED
+
+#13 [base_model 2/3] COPY scripts/fetch_base_model.py ./scripts/fetch_base_model.py
+#13 CACHED
+
+#14 [base_model 3/3] RUN python scripts/fetch_base_model.py --output /opt/models/gpt2
+#14 CACHED
+
+#15 [runtime 1/5] COPY app ./app
+#15 DONE 0.9s
+
+#16 [runtime 2/5] COPY helper_lib ./helper_lib
+#16 DONE 0.8s
+
+#17 [runtime 3/5] COPY models ./models
+#17 DONE 1.0s
+
+#18 [runtime 4/5] COPY scripts/verify_http.py scripts/verify_offline_container.py ./scripts/
+#18 DONE 1.0s
+
+#19 [runtime 5/5] RUN groupadd --gid 10001 appuser && useradd --uid 10001 --gid 10001 --create-home appuser
+#19 DONE 2.4s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 5.1s done
+#20 exporting manifest sha256:50bd749457f275d1ad36731404d2f528565ef660abd608fa83d43f9f688cae56 0.1s done
+#20 exporting config sha256:9ddb1c79b7320e45ee3e6d20449f7b37f1505a792b660781a57aac8ff1b8e717
+#20 exporting config sha256:9ddb1c79b7320e45ee3e6d20449f7b37f1505a792b660781a57aac8ff1b8e717 0.2s done
+#20 exporting attestation manifest sha256:d183bcbc27d59c65dd9308aedf517f057df50033582712328f2254b1e8c3fbe5
+#20 exporting attestation manifest sha256:d183bcbc27d59c65dd9308aedf517f057df50033582712328f2254b1e8c3fbe5 0.5s done
+#20 exporting manifest list sha256:10aeacf10c93c278ecc21e6f0163319d074eee832ec37ffe8a128d6414071313
+#20 exporting manifest list sha256:10aeacf10c93c278ecc21e6f0163319d074eee832ec37ffe8a128d6414071313 0.2s done
+#20 naming to docker.io/library/apan5560-assignment5:local
+#20 naming to docker.io/library/apan5560-assignment5:local 0.1s done
+#20 unpacking to docker.io/library/apan5560-assignment5:local
+#20 unpacking to docker.io/library/apan5560-assignment5:local 1.3s done
+#20 DONE 7.9s

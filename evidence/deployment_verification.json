@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-12-02T23:48:30.587333+00:00",
+  "all_passed": true,
+  "checks": {
+    "real_http_29_passed": true,
+    "offline_container_both_models_passed": true,
+    "final_adapter_hashes_loaded": true,
+    "offline_uses_same_final_adapters": true,
+    "no_host_mounts": true,
+    "non_root_user": true,
+    "cpu_image_linux_amd64": true,
+    "loopback_host_binding": true,
+    "rl_initialized_from_bundled_sft": true
+  },
+  "image_id": "sha256:10aeacf10c93c278ecc21e6f0163319d074eee832ec37ffe8a128d6414071313",
+  "image_size_bytes": 787801310,
+  "container_name": "/apan5560-assignment5-api-1",
+  "api_url": "http://127.0.0.1:8013",
+  "final_adapters": {
+    "sft": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+    "rl": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6"
+  },
+  "inference_versions": {
+    "torch": "2.11.0+cpu",
+    "transformers": "5.17.0",
+    "peft": "0.22.0",
+    "tokenizers": "0.23.2",
+    "safetensors": "0.8.0",
+    "fastapi": "0.141.1"
+  },
+  "http_record": "results/api_http_verification.json",
+  "offline_record": "evidence/offline_api_smoke.json",
+  "source_sha256": {
+    "app/main.py": "ce77a488d8edbbab9d6f7238c7f8d9ef50ec1830d93bfbe05dcfbca44290eb6d",
+    "app/schemas.py": "f7478da788657002ed4328df7988042f7188830888bb59ccb032a8d639c5b1c2",
+    "app/service.py": "949c74fafe38324c94b0c361d7c956858f58383373851284a95c1b18276d226b",
+    "app/__init__.py": "417455a37322df29dc1f5deb59474d3a92f42bb995a885fe246704d0e1da5277",
+    "helper_lib/rl_model.py": "0b98ebdb8b98da22cdab5ffc5b0425e8eab8320baeb22422d7618e6dfd9eeff7",
+    "Dockerfile": "eac9bda6b06e931b43b9ea4f378f3d9a5746af51f0a24a1f7503d42d9dbe19df",
+    "compose.yaml": "e214ed9406129172ac75244e033afbe81bc50f6aa8580297334e8121da844266",
+    "pyproject.toml": "c12e869235d080d7ca5d8d45f61fe544a47218c9631520e032f781b73299a2eb",
+    "uv.lock": "d2cc492cb252cd757b4655fb3a49002e7d2eae78b3269bececdcc8d2c7a330bc",
+    "base_model_manifest.json": "56b85f7dd26d7a57125301bc22bc5c372634114db15521994087873ad0b46176",
+    "scripts/fetch_base_model.py": "558d9a96b1b0ed8e3a2c61f421b3212f23aeee5a24507446fa2366c879aa840f",
+    "scripts/verify_http.py": "cd2de8d289d54c3a93112e72aa2249ee1a9723a5ae6dd400cd7d68f3ac321cf2",
+    "scripts/verify_offline_container.py": "2ec0d90bca079b9b383fbe47f6267482cdf5abc6a0f6d215e82916fd213ef236"
+  },
+  "scope": "CPU Docker build, real model HTTP inference, request validation, and offline deployment. These checks do not establish factual answer quality."
+}

@@ -1,0 +1,13 @@
+
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+Loading weights:  28%|██▊       | 42/148 [00:00<00:00, 405.56it/s]
+Loading weights:  56%|█████▌    | 83/148 [00:00<00:00, 360.15it/s]
+Loading weights: 100%|██████████| 148/148 [00:00<00:00, 455.94it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+{"stage": "sft", "initial_validation_nll": 2.4024743345742863, "config": {"seed": 20261202, "base_model": "openai-community/gpt2", "base_model_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707", "dataset_manifest_sha256": "6abf5bb65b957eb3be55adb44dec6d7bff2b1bb017fc21840c3c48b56ab908fa", "script_sha256": "27c231c99096e365b71c51e28b2cefded4806d5cfc9908d9cc83046c071cf891", "runtime": {"torch": "2.11.0+cu128", "transformers": "5.17.0", "peft": "0.22.0", "tokenizers": "0.23.2", "safetensors": "0.8.0"}, "device": "NVIDIA GeForce RTX 3070", "started_utc": "2026-12-02T23:37:59Z", "stage": "Module9 QA SFT reconstruction", "reason": "No prior Module9 activity checkpoint was found locally.", "train_examples": 105, "validation_examples": 32, "epochs_requested": 6, "batch_size": 4, "gradient_accumulation": 4, "max_sequence_length": 256, "learning_rate": 0.0002, "lora": {"r": 16, "alpha": 32, "dropout": 0.05, "target_modules": ["c_attn", "c_proj", "c_fc"]}, "trainable_parameters": 2359296, "loss": "next-token cross entropy on answer tokens plus EOS only; prompt/pad labels=-100", "best_checkpoint_rule": "lowest validation answer token NLL"}}
+{"epoch": 1, "optimizer_steps": 7, "mean_training_batch_nll": 2.7020045121510825, "validation_answer_nll": 2.3213158332592365, "elapsed_seconds": 4.471914768218994}
+{"epoch": 2, "optimizer_steps": 14, "mean_training_batch_nll": 2.5346760396604187, "validation_answer_nll": 2.2706869649397414, "elapsed_seconds": 7.267514944076538}
+{"epoch": 3, "optimizer_steps": 21, "mean_training_batch_nll": 2.451067474153307, "validation_answer_nll": 2.2479341509237507, "elapsed_seconds": 9.931313753128052}
+{"epoch": 4, "optimizer_steps": 28, "mean_training_batch_nll": 2.3756511034788907, "validation_answer_nll": 2.2331966589766927, "elapsed_seconds": 12.453171491622925}
+{"epoch": 5, "optimizer_steps": 35, "mean_training_batch_nll": 2.3579283643651894, "validation_answer_nll": 2.2187995883206133, "elapsed_seconds": 15.111802577972412}
+{"epoch": 6, "optimizer_steps": 42, "mean_training_batch_nll": 2.30757326108438, "validation_answer_nll": 2.2062324835541567, "elapsed_seconds": 17.745442867279053}

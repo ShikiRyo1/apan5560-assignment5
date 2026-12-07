@@ -1,0 +1,1079 @@
+{
+  "verified_utc": "2026-12-02T23:47:39.403675+00:00",
+  "base_url": "http://127.0.0.1:8013",
+  "transport": "real HTTP requests",
+  "checks": 29,
+  "all_passed": true,
+  "records": [
+    {
+      "name": "model startup",
+      "path": "/health",
+      "request": null,
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "status": "ok",
+        "device": "cpu",
+        "models_loaded": [
+          "sft",
+          "rl"
+        ]
+      }
+    },
+    {
+      "name": "checkpoint identities",
+      "path": "/models",
+      "request": null,
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "base_model": "openai-community/gpt2",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "base_weights_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+        "base_files_verified": 7,
+        "device": "cpu",
+        "policies": {
+          "sft": {
+            "adapter_directory": "models/qa_base",
+            "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+            "adapter_config_sha256": "6e06198870ba5474f460b873035ea255a8210069f8d77d55afb53826dc7e94af",
+            "parameters": 126799104,
+            "trainable_parameters_at_inference": 0,
+            "context_window": 1024,
+            "training_metadata": {
+              "seed": 20261202,
+              "base_model": "openai-community/gpt2",
+              "base_model_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+              "dataset_manifest_sha256": "6abf5bb65b957eb3be55adb44dec6d7bff2b1bb017fc21840c3c48b56ab908fa",
+              "script_sha256": "27c231c99096e365b71c51e28b2cefded4806d5cfc9908d9cc83046c071cf891",
+              "runtime": {
+                "torch": "2.11.0+cu128",
+                "transformers": "5.17.0",
+                "peft": "0.22.0",
+                "tokenizers": "0.23.2",
+                "safetensors": "0.8.0"
+              },
+              "device": "NVIDIA GeForce RTX 3070",
+              "started_utc": "2026-12-02T23:37:59Z",
+              "stage": "Module9 QA SFT reconstruction",
+              "reason": "No prior Module9 activity checkpoint was found locally.",
+              "train_examples": 105,
+              "validation_examples": 32,
+              "epochs_requested": 6,
+              "batch_size": 4,
+              "gradient_accumulation": 4,
+              "max_sequence_length": 256,
+              "learning_rate": 0.0002,
+              "lora": {
+                "r": 16,
+                "alpha": 32,
+                "dropout": 0.05,
+                "target_modules": [
+                  "c_attn",
+                  "c_proj",
+                  "c_fc"
+                ]
+              },
+              "trainable_parameters": 2359296,
+              "loss": "next-token cross entropy on answer tokens plus EOS only; prompt/pad labels=-100",
+              "best_checkpoint_rule": "lowest validation answer token NLL",
+              "selected_epoch": 6,
+              "optimizer_steps": 42,
+              "validation_answer_nll": 2.2062324835541567
+            }
+          },
+          "rl": {
+            "adapter_directory": "models/rl_format",
+            "adapter_sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6",
+            "adapter_config_sha256": "4825431b7f5f292af7b714311e7ebc92ef9e58cdd371cb433b1a051b9cfc18d1",
+            "parameters": 126799104,
+            "trainable_parameters_at_inference": 0,
+            "context_window": 1024,
+            "training_metadata": {
+              "seed": 20261202,
+              "base_model": "openai-community/gpt2",
+              "base_model_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+              "dataset_manifest_sha256": "6abf5bb65b957eb3be55adb44dec6d7bff2b1bb017fc21840c3c48b56ab908fa",
+              "script_sha256": "4f72293a2f0b07ef027665bebc265b5ac246de52e1508da097e28ab9ac751dc2",
+              "runtime": {
+                "torch": "2.11.0+cu128",
+                "transformers": "5.17.0",
+                "peft": "0.22.0",
+                "tokenizers": "0.23.2",
+                "safetensors": "0.8.0"
+              },
+              "device": "NVIDIA GeForce RTX 3070",
+              "started_utc": "2026-12-02T23:39:31Z",
+              "stage": "on-policy REINFORCE from the saved Module9 SFT adapter",
+              "initial_adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+              "steps_requested": 160,
+              "rollout_batch_size": 8,
+              "microbatch_size": 2,
+              "max_new_tokens": 64,
+              "temperature": 0.8,
+              "top_k": 0,
+              "top_p": 1.0,
+              "learning_rate": 6e-05,
+              "reference_kl_coefficient": 0.02,
+              "baseline": "leave-one-out batch mean of regularized sequence returns; detached",
+              "loss": "-mean((return-baseline)*sum(valid action log probabilities))/64",
+              "reference_penalty": "0.02 * sum(log pi_sampled - log pi_SFT) on sampled actions",
+              "training_mode": "eval() disables dropout during both rollout and differentiable replay; autograd remains enabled",
+              "format": "Answer: <5-60 words in a single paragraph ending with a period>",
+              "checkpoint_selection": "highest validation format rate, then validation lexical F1; held-out test not used",
+              "selected_step": 160,
+              "validation_format_rate": 0.9375,
+              "validation_lexical_f1": 0.1555070603630548
+            }
+          }
+        },
+        "target_format": "One paragraph starting with 'Answer: ', ending in '.', with 5-60 words after the prefix.",
+        "format_evaluation": "Checks use completion.strip() to ignore outer whitespace; returned completion is unchanged.",
+        "prompt_template": "Answer the question briefly. Use one paragraph starting with Answer: and ending with a period.\n\nHuman: What do bees make?\nAssistant: Answer: Bees make honey from flower nectar.\n\nHuman: What is a triangle?\nAssistant: Answer: A triangle is a shape with three sides.\n\nHuman: {question}\nAssistant:",
+        "same_prompt_template_for_both_policies": true,
+        "output_postprocessing": "Tokenizer decoding only; no prefix/suffix insertion, repair, or retry.",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "transformers": "5.17.0",
+          "peft": "0.22.0",
+          "tokenizers": "0.23.2",
+          "safetensors": "0.8.0",
+          "fastapi": "0.141.1"
+        }
+      }
+    },
+    {
+      "name": "sft real greedy inference",
+      "path": "/generate_with_llm",
+      "request": {
+        "prompt": "Why is the sky blue?",
+        "max_new_tokens": 64,
+        "seed": 42
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " Bees use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings.",
+        "completion": " Bees use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings.",
+        "generated_token_ids": [
+          46698,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          1119,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          1119,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          1119,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          50256
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 37,
+        "format": {
+          "prefix": false,
+          "terminal_period": true,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 32,
+          "compliant": false
+        },
+        "stage": "sft",
+        "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 42,
+        "do_sample": false,
+        "temperature": null,
+        "model_forward_calls": 37,
+        "inference_seconds": 1.66162
+      }
+    },
+    {
+      "name": "sft Module 9 aliases",
+      "path": "/generate_with_llm",
+      "request": {
+        "start_word": "Why is the sky blue?",
+        "length": 64,
+        "seed": 42
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " Bees use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings.",
+        "completion": " Bees use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings. They use their wings to move their wings.",
+        "generated_token_ids": [
+          46698,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          1119,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          1119,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          1119,
+          779,
+          511,
+          12098,
+          284,
+          1445,
+          511,
+          12098,
+          13,
+          50256
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 37,
+        "format": {
+          "prefix": false,
+          "terminal_period": true,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 32,
+          "compliant": false
+        },
+        "stage": "sft",
+        "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 42,
+        "do_sample": false,
+        "temperature": null,
+        "model_forward_calls": 37,
+        "inference_seconds": 1.469842
+      }
+    },
+    {
+      "name": "sft seeded sampling",
+      "path": "/generate_with_llm",
+      "request": {
+        "prompt": "Why is the sky blue?",
+        "max_new_tokens": 24,
+        "seed": 2026,
+        "temperature": 0.8,
+        "do_sample": true
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " The sky blue is as a result of sun's rays, which move on the same plane as the sun. The flowers",
+        "completion": " The sky blue is as a result of sun's rays, which move on the same plane as the sun. The flowers",
+        "generated_token_ids": [
+          383,
+          6766,
+          4171,
+          318,
+          355,
+          257,
+          1255,
+          286,
+          4252,
+          338,
+          24823,
+          11,
+          543,
+          1445,
+          319,
+          262,
+          976,
+          6614,
+          355,
+          262,
+          4252,
+          13,
+          383,
+          12734
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 24,
+        "format": {
+          "prefix": false,
+          "terminal_period": false,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 21,
+          "compliant": false
+        },
+        "stage": "sft",
+        "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 2026,
+        "do_sample": true,
+        "temperature": 0.8,
+        "model_forward_calls": 24,
+        "inference_seconds": 1.017045
+      }
+    },
+    {
+      "name": "sft seeded replay",
+      "path": "/generate_with_llm",
+      "request": {
+        "prompt": "Why is the sky blue?",
+        "max_new_tokens": 24,
+        "seed": 2026,
+        "temperature": 0.8,
+        "do_sample": true
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " The sky blue is as a result of sun's rays, which move on the same plane as the sun. The flowers",
+        "completion": " The sky blue is as a result of sun's rays, which move on the same plane as the sun. The flowers",
+        "generated_token_ids": [
+          383,
+          6766,
+          4171,
+          318,
+          355,
+          257,
+          1255,
+          286,
+          4252,
+          338,
+          24823,
+          11,
+          543,
+          1445,
+          319,
+          262,
+          976,
+          6614,
+          355,
+          262,
+          4252,
+          13,
+          383,
+          12734
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 24,
+        "format": {
+          "prefix": false,
+          "terminal_period": false,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 21,
+          "compliant": false
+        },
+        "stage": "sft",
+        "adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 2026,
+        "do_sample": true,
+        "temperature": 0.8,
+        "model_forward_calls": 24,
+        "inference_seconds": 1.10373
+      }
+    },
+    {
+      "name": "rl real greedy inference",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "Why is the sky blue?",
+        "max_new_tokens": 64,
+        "seed": 42
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " Answer: The sky blue is a color that is often associated with flowers.",
+        "completion": " Answer: The sky blue is a color that is often associated with flowers.",
+        "generated_token_ids": [
+          23998,
+          25,
+          383,
+          6766,
+          4171,
+          318,
+          257,
+          3124,
+          326,
+          318,
+          1690,
+          3917,
+          351,
+          12734,
+          13,
+          50256
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 16,
+        "format": {
+          "prefix": true,
+          "terminal_period": true,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 12,
+          "compliant": true
+        },
+        "stage": "rl",
+        "adapter_sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 42,
+        "do_sample": false,
+        "temperature": null,
+        "model_forward_calls": 16,
+        "inference_seconds": 0.676688
+      }
+    },
+    {
+      "name": "rl Module 9 aliases",
+      "path": "/generate_with_rl",
+      "request": {
+        "start_word": "Why is the sky blue?",
+        "length": 64,
+        "seed": 42
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " Answer: The sky blue is a color that is often associated with flowers.",
+        "completion": " Answer: The sky blue is a color that is often associated with flowers.",
+        "generated_token_ids": [
+          23998,
+          25,
+          383,
+          6766,
+          4171,
+          318,
+          257,
+          3124,
+          326,
+          318,
+          1690,
+          3917,
+          351,
+          12734,
+          13,
+          50256
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 16,
+        "format": {
+          "prefix": true,
+          "terminal_period": true,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 12,
+          "compliant": true
+        },
+        "stage": "rl",
+        "adapter_sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 42,
+        "do_sample": false,
+        "temperature": null,
+        "model_forward_calls": 16,
+        "inference_seconds": 0.721429
+      }
+    },
+    {
+      "name": "rl seeded sampling",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "Why is the sky blue?",
+        "max_new_tokens": 24,
+        "seed": 2026,
+        "temperature": 0.8,
+        "do_sample": true
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " Answer: The sky blue is an oval shaped object with three sides.",
+        "completion": " Answer: The sky blue is an oval shaped object with three sides.",
+        "generated_token_ids": [
+          23998,
+          25,
+          383,
+          6766,
+          4171,
+          318,
+          281,
+          41186,
+          14292,
+          2134,
+          351,
+          1115,
+          5389,
+          13,
+          50256
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 15,
+        "format": {
+          "prefix": true,
+          "terminal_period": true,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 11,
+          "compliant": true
+        },
+        "stage": "rl",
+        "adapter_sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 2026,
+        "do_sample": true,
+        "temperature": 0.8,
+        "model_forward_calls": 15,
+        "inference_seconds": 0.646284
+      }
+    },
+    {
+      "name": "rl seeded replay",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "Why is the sky blue?",
+        "max_new_tokens": 24,
+        "seed": 2026,
+        "temperature": 0.8,
+        "do_sample": true
+      },
+      "raw_request": null,
+      "status": 200,
+      "expected_status": 200,
+      "passed": true,
+      "response": {
+        "generated_text": " Answer: The sky blue is an oval shaped object with three sides.",
+        "completion": " Answer: The sky blue is an oval shaped object with three sides.",
+        "generated_token_ids": [
+          23998,
+          25,
+          383,
+          6766,
+          4171,
+          318,
+          281,
+          41186,
+          14292,
+          2134,
+          351,
+          1115,
+          5389,
+          13,
+          50256
+        ],
+        "prompt_tokens": 76,
+        "completion_tokens": 15,
+        "format": {
+          "prefix": true,
+          "terminal_period": true,
+          "single_paragraph": true,
+          "body_length": true,
+          "no_extra_turn": true,
+          "word_count": 11,
+          "compliant": true
+        },
+        "stage": "rl",
+        "adapter_sha256": "22d3f35319f3ef83432791e65b3672152cb081c491f6ab03bb67e07376699ea6",
+        "base_revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "seed": 2026,
+        "do_sample": true,
+        "temperature": 0.8,
+        "model_forward_calls": 15,
+        "inference_seconds": 0.721436
+      }
+    },
+    {
+      "name": "empty prompt",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": ""
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "prompt"
+            ],
+            "msg": "String should have at least 1 character",
+            "type": "string_too_short"
+          }
+        ]
+      }
+    },
+    {
+      "name": "whitespace prompt",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": " \t\n"
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "prompt"
+            ],
+            "msg": "Value error, The prompt must contain non-whitespace text.",
+            "type": "value_error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "non-text prompt",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": 123
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "prompt"
+            ],
+            "msg": "Input should be a valid string",
+            "type": "string_type"
+          }
+        ]
+      }
+    },
+    {
+      "name": "too many characters",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "prompt"
+            ],
+            "msg": "String should have at most 2000 characters",
+            "type": "string_too_long"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero generation length",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "max_new_tokens": 0
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "max_new_tokens"
+            ],
+            "msg": "Input should be greater than or equal to 1",
+            "type": "greater_than_equal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "oversized generation",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "max_new_tokens": 129
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "max_new_tokens"
+            ],
+            "msg": "Input should be less than or equal to 128",
+            "type": "less_than_equal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boolean length",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "length": true
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "length"
+            ],
+            "msg": "Input should be a valid integer",
+            "type": "int_type"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fractional length",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "length": 12.5
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "length"
+            ],
+            "msg": "Input should be a valid integer",
+            "type": "int_type"
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate prompt aliases",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "a",
+        "start_word": "b"
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body"
+            ],
+            "msg": "Value error, Use either prompt or start_word, not both.",
+            "type": "value_error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate length aliases",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "a",
+        "length": 1,
+        "max_new_tokens": 1
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body"
+            ],
+            "msg": "Value error, Use either max_new_tokens or length, not both.",
+            "type": "value_error"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown field",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "repair_format": true
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "repair_format"
+            ],
+            "msg": "Extra inputs are not permitted",
+            "type": "extra_forbidden"
+          }
+        ]
+      }
+    },
+    {
+      "name": "negative seed",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "seed": -1
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "seed"
+            ],
+            "msg": "Input should be greater than or equal to 0",
+            "type": "greater_than_equal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "boolean seed",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "seed": true
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "seed"
+            ],
+            "msg": "Input should be a valid integer",
+            "type": "int_type"
+          }
+        ]
+      }
+    },
+    {
+      "name": "string sampling flag",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "do_sample": "false"
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "do_sample"
+            ],
+            "msg": "Input should be a valid boolean",
+            "type": "bool_type"
+          }
+        ]
+      }
+    },
+    {
+      "name": "zero temperature",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "test",
+        "temperature": 0
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "temperature"
+            ],
+            "msg": "Input should be greater than 0",
+            "type": "greater_than"
+          }
+        ]
+      }
+    },
+    {
+      "name": "context capacity",
+      "path": "/generate_with_rl",
+      "request": {
+        "prompt": "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂",
+        "max_new_tokens": 128
+      },
+      "raw_request": null,
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": "Prompt template plus requested generation exceeds the 1024-token context window. Use a shorter question or fewer new tokens."
+      }
+    },
+    {
+      "name": "NaN validation remains JSON",
+      "path": "/generate_with_rl",
+      "request": null,
+      "raw_request": "{\"prompt\":\"test\",\"temperature\":NaN}",
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "temperature"
+            ],
+            "msg": "Input should be a finite number",
+            "type": "finite_number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "overflow validation remains JSON",
+      "path": "/generate_with_rl",
+      "request": null,
+      "raw_request": "{\"prompt\":\"test\",\"temperature\":1e309}",
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "temperature"
+            ],
+            "msg": "Input should be a finite number",
+            "type": "finite_number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "malformed JSON",
+      "path": "/generate_with_rl",
+      "request": null,
+      "raw_request": "{broken",
+      "status": 422,
+      "expected_status": 422,
+      "passed": true,
+      "response": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              1
+            ],
+            "msg": "JSON decode error",
+            "type": "json_invalid"
+          }
+        ]
+      }
+    }
+  ]
+}

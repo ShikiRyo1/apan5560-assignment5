@@ -1,0 +1,33 @@
+{
+  "seed": 20261202,
+  "base_model": "openai-community/gpt2",
+  "base_model_sha256": "248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707",
+  "dataset_manifest_sha256": "6abf5bb65b957eb3be55adb44dec6d7bff2b1bb017fc21840c3c48b56ab908fa",
+  "script_sha256": "4f72293a2f0b07ef027665bebc265b5ac246de52e1508da097e28ab9ac751dc2",
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.17.0",
+    "peft": "0.22.0",
+    "tokenizers": "0.23.2",
+    "safetensors": "0.8.0"
+  },
+  "device": "NVIDIA GeForce RTX 3070",
+  "started_utc": "2026-12-02T23:39:31Z",
+  "stage": "on-policy REINFORCE from the saved Module9 SFT adapter",
+  "initial_adapter_sha256": "cd6f25ae8309806aaae7df8e923f2ce97e31f2bf3e176abba3b6d97f601daee7",
+  "steps_requested": 160,
+  "rollout_batch_size": 8,
+  "microbatch_size": 2,
+  "max_new_tokens": 64,
+  "temperature": 0.8,
+  "top_k": 0,
+  "top_p": 1.0,
+  "learning_rate": 6e-05,
+  "reference_kl_coefficient": 0.02,
+  "baseline": "leave-one-out batch mean of regularized sequence returns; detached",
+  "loss": "-mean((return-baseline)*sum(valid action log probabilities))/64",
+  "reference_penalty": "0.02 * sum(log pi_sampled - log pi_SFT) on sampled actions",
+  "training_mode": "eval() disables dropout during both rollout and differentiable replay; autograd remains enabled",
+  "format": "Answer: <5-60 words in a single paragraph ending with a period>",
+  "checkpoint_selection": "highest validation format rate, then validation lexical F1; held-out test not used"
+}
